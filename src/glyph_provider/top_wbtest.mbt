@@ -11,7 +11,7 @@ fn static_test_ttfont() -> @font.TTFont {
     line_gap: 0,
     num_h_metrics: 2,
     glyf_offset: 0,
-    data: Bytes::new(0),
+    data: b"",
     cmap,
     loca: [0, 0, 0],
     advance_widths: [0, 500],
