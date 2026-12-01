@@ -14,6 +14,10 @@ pub fn parse_cmap(reader : BinaryReader, offset : Int32) -> Map[Int32, Int32] {
     let encoding_id = reader.read_uint16()
     let sub_offset = reader.read_uint32()
     let abs_offset = offset + sub_offset
+    // Unicode encoding 5 maps variation sequences alongside the nominal cmap.
+    if platform_id == 0 && encoding_id == 5 {
+      continue
+    }
     // Format 12 candidates: platformID=0/encodingID>=3, or platformID=3/encodingID=10
     if (platform_id == 0 && encoding_id >= 3) ||
       (platform_id == 3 && encoding_id == 10) {

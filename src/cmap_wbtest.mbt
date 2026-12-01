@@ -118,3 +118,40 @@ test "cmap/format4_kern_font" {
   @debug.debug_inspect(gid_a, content="1")
   @debug.debug_inspect(gid_v, content="2")
 }
+
+///|
+fn with_variation_subtable(encoding : Int32, nominal : Bytes) -> BinaryReader {
+  let directory = Array::make(20, b'\x00')
+  write_be16(directory, 2, 2)
+  write_be16(directory, 6, encoding)
+  write_be32(directory, 8, 20)
+  write_be16(directory, 14, 5)
+  write_be32(directory, 16, 20 + nominal.length())
+  // U+2764 U+FE0F selects glyph 2. The directory has only Unicode records.
+  let variation = Bytes::from_array([
+    0, 14, 0, 0, 0, 30, 0, 0, 0, 1, 0, 0xFE, 0x0F, 0, 0, 0, 0, 0, 0, 0, 21, 0, 0,
+    0, 1, 0, 0x27, 0x64, 0, 2,
+  ])
+  BinaryReader::new(Bytes::from_array(directory[:]) + nominal + variation)
+}
+
+///|
+test "cmap/Unicode format 4 with variation sequences" {
+  let bmp = Bytes::from_array([
+    0, 4, 0, 32, 0, 0, 0, 4, 0, 4, 0, 1, 0, 0, 0x27, 0x64, 0xFF, 0xFF, 0, 0, 0x27,
+    0x64, 0xFF, 0xFF, 0xD8, 0x9D, 0, 1, 0, 0, 0, 0,
+  ])
+  let mapping = parse_cmap(with_variation_subtable(3, bmp), 0)
+  assert_eq(mapping.get(0x2764), Some(1))
+}
+
+///|
+test "cmap/Unicode format 12 with variation sequences" {
+  let full = Bytes::from_array([
+    0, 12, 0, 0, 0, 0, 0, 40, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0x27, 0x64, 0, 0, 0x27,
+    0x64, 0, 0, 0, 1, 0, 1, 0xF6, 0, 0, 1, 0xF6, 0, 0, 0, 0, 3,
+  ])
+  let mapping = parse_cmap(with_variation_subtable(4, full), 0)
+  assert_eq(mapping.get(0x2764), Some(1))
+  assert_eq(mapping.get(0x1F600), Some(3))
+}
