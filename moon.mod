@@ -1,6 +1,6 @@
 name = "mizchi/font"
 
-version = "0.8.0"
+version = "0.8.1"
 
 import {
   "mizchi/svg@0.2.3",
