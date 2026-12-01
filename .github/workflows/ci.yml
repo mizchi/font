@@ -4,7 +4,11 @@ on:
   push:
     branches:
       - main
+      - codex/font-pr4-current-base-ci
   pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   test:
