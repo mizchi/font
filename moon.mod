@@ -1,6 +1,6 @@
 name = "mizchi/font"
 
-version = "0.8.1"
+version = "0.8.2"
 
 import {
   "mizchi/svg@0.2.3",
@@ -9,7 +9,7 @@ import {
   "mizchi/brotli@0.2.2",
   "moonbitlang/x@0.5.7",
   "moonbit-community/unicode-bidi@0.7.1",
-  "Milky2018/moon_swash@0.1.15",
+  "Milky2018/moon_swash@0.2.0",
 }
 
 readme = "README.md"

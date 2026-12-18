@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.8.2 — 2026-12-19
+
+### Updated
+
+- Upgraded `Milky2018/moon_swash` to 0.2.0. Consumers can remove direct dependencies added only to select this version.
+- Migrated the JS bindings to MoonBit's `foreign_library` package type and `#export_name` attributes, preserving all 18 exports.
+
+## 0.8.1
 
 ### Added
 

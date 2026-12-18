@@ -53,7 +53,7 @@ pub fn TTFont::shape_text(
       (tag[1].to_int().reinterpret_as_uint() << 16) |
       (tag[2].to_int().reinterpret_as_uint() << 8) |
       tag[3].to_int().reinterpret_as_uint()
-    // moon_swash 0.1.15 reads the avar v1 axis count from the reserved field,
+    // moon_swash 0.2.0 reads the avar v1 axis count from the reserved field,
     // so its normalize() omits the segment map. Pre-map the coordinate and
     // express it in linear design units for this pinned backend. Keep the
     // original design coordinate in `variations` for outlines and reporting.

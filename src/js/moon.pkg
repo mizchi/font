@@ -4,30 +4,8 @@ import {
   "moonbitlang/core/json",
 }
 
+pkgtype(kind: "foreign_library")
+
 options(
-  link: {
-    "js": {
-      "exports": [
-        "loadFont",
-        "glyphToSvgPath",
-        "glyphOutlineCommands",
-        "glyphAdvance",
-        "getFontInfo",
-        "fontName",
-        "kernAdvance",
-        "layoutText",
-        "measureText",
-        "layoutTextBounds",
-        "shapeText",
-        "shapeTextWithWeight",
-        "shapeTextWithAxes",
-        "fontWeightClass",
-        "isFixedPitch",
-        "codepointCoverage",
-        "glyphIds",
-        "tableSizes",
-      ],
-      "format": "esm",
-    },
-  },
+  link: { "js": { "format": "esm" } },
 )

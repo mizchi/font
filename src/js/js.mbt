@@ -4,6 +4,7 @@ let global_font : Ref[@font.TTFont?] = { val: None, }
 
 ///|
 /// Load font from bytes and return info JSON, or empty string on failure
+#export_name("loadFont")
 pub fn loadFont(data : Bytes) -> String {
   match @font.parse_font(data) {
     Some(font) => {
@@ -18,6 +19,7 @@ pub fn loadFont(data : Bytes) -> String {
 }
 
 ///|
+#export_name("getFontInfo")
 pub fn getFontInfo() -> String {
   match global_font.val {
     Some(font) => font_info_json(font)
@@ -52,6 +54,7 @@ fn font_info_json(font : @font.TTFont) -> String {
 ///|
 /// Get glyph outline as SVG path data string
 /// Returns SVG path d attribute for the given codepoint at the given font size
+#export_name("glyphToSvgPath")
 pub fn glyphToSvgPath(codepoint : Int32, font_size : Double) -> String {
   match global_font.val {
     Some(font) => {
@@ -65,6 +68,7 @@ pub fn glyphToSvgPath(codepoint : Int32, font_size : Double) -> String {
 ///|
 /// Get glyph outline as JSON array of commands: [[type, ...args], ...]
 /// where type is "M", "L", "Q", "C", "Z"
+#export_name("glyphOutlineCommands")
 pub fn glyphOutlineCommands(codepoint : Int32, font_size : Double) -> String {
   match global_font.val {
     Some(font) => {
@@ -77,6 +81,7 @@ pub fn glyphOutlineCommands(codepoint : Int32, font_size : Double) -> String {
 
 ///|
 /// Get glyph advance width scaled to font size
+#export_name("glyphAdvance")
 pub fn glyphAdvance(codepoint : Int32, font_size : Double) -> Double {
   match global_font.val {
     Some(font) => {
@@ -92,6 +97,7 @@ pub fn glyphAdvance(codepoint : Int32, font_size : Double) -> Double {
 
 ///|
 /// Get font name by nameID
+#export_name("fontName")
 pub fn fontName(name_id : Int32) -> String {
   match global_font.val {
     Some(font) => font.font_name(name_id).unwrap_or("")
@@ -101,6 +107,7 @@ pub fn fontName(name_id : Int32) -> String {
 
 ///|
 /// Get kerning advance for two codepoints at given font size
+#export_name("kernAdvance")
 pub fn kernAdvance(cp1 : Int32, cp2 : Int32, font_size : Double) -> Double {
   match global_font.val {
     Some(font) => {
@@ -115,6 +122,7 @@ pub fn kernAdvance(cp1 : Int32, cp2 : Int32, font_size : Double) -> Double {
 
 ///|
 /// Layout text and return JSON array of glyph positions
+#export_name("layoutText")
 pub fn layoutText(text : String, font_size : Double) -> String {
   match global_font.val {
     Some(font) => {
@@ -146,6 +154,7 @@ pub fn layoutText(text : String, font_size : Double) -> String {
 
 ///|
 /// Measure text width at given font size
+#export_name("measureText")
 pub fn measureText(text : String, font_size : Double) -> Double {
   match global_font.val {
     Some(font) => font.measure_text(text, font_size)
@@ -156,6 +165,7 @@ pub fn measureText(text : String, font_size : Double) -> Double {
 ///|
 /// Single-run advance, logical/ink rectangles and per-glyph UTF-16 ranges.
 /// Returns JSON null if no font is loaded or the size is invalid.
+#export_name("layoutTextBounds")
 pub fn layoutTextBounds(text : String, font_size : Double) -> String {
   if font_size < 0.0 || !font_size.is_finite() {
     return "null"
@@ -169,6 +179,7 @@ pub fn layoutTextBounds(text : String, font_size : Double) -> String {
 ///|
 /// Shape a paragraph. Returns {ok:true,result:ShapedText} or
 /// {ok:false,error:{code,message}}; never silently falls back to simple layout.
+#export_name("shapeText")
 pub fn shapeText(
   text : String,
   font_size : Double,
@@ -189,6 +200,7 @@ pub fn shapeText(
 }
 
 ///|
+#export_name("shapeTextWithWeight")
 pub fn shapeTextWithWeight(
   text : String,
   font_size : Double,
@@ -210,6 +222,7 @@ pub fn shapeTextWithWeight(
 }
 
 ///|
+#export_name("shapeTextWithAxes")
 pub fn shapeTextWithAxes(
   text : String,
   font_size : Double,
@@ -320,6 +333,7 @@ fn shaping_error_json(code : String, message : String) -> String {
 
 ///|
 /// Get font weight class from OS/2 table
+#export_name("fontWeightClass")
 pub fn fontWeightClass() -> Int32 {
   match global_font.val {
     Some(font) => font.weight_class()
@@ -329,6 +343,7 @@ pub fn fontWeightClass() -> Int32 {
 
 ///|
 /// Check if font is fixed pitch (returns 0 or 1)
+#export_name("isFixedPitch")
 pub fn isFixedPitch() -> Int32 {
   match global_font.val {
     Some(font) => if font.is_fixed_pitch() { 1 } else { 0 }
@@ -338,6 +353,7 @@ pub fn isFixedPitch() -> Int32 {
 
 ///|
 /// Get codepoint coverage as JSON array
+#export_name("codepointCoverage")
 pub fn codepointCoverage() -> String {
   match global_font.val {
     Some(font) => {
@@ -359,6 +375,7 @@ pub fn codepointCoverage() -> String {
 
 ///|
 /// Get all glyph IDs as JSON array
+#export_name("glyphIds")
 pub fn glyphIds() -> String {
   match global_font.val {
     Some(font) => {
@@ -380,6 +397,7 @@ pub fn glyphIds() -> String {
 
 ///|
 /// Get table sizes as JSON object
+#export_name("tableSizes")
 pub fn tableSizes() -> String {
   match global_font.val {
     Some(font) =>

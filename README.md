@@ -4,7 +4,7 @@ TrueType/OTF(CFF)/WOFF/WOFF2 font parser written in [MoonBit](https://www.moonbi
 
 Parses font binary data and converts glyph outlines to `@svg.PathCommand` (from [mizchi/svg](https://github.com/mizchi/svg)).
 
-Current release: **0.8.0**. See [CHANGELOG.md](CHANGELOG.md) for changes and migration notes.
+See [Mooncakes](https://mooncakes.io/docs/mizchi/font) for the latest release and [CHANGELOG.md](CHANGELOG.md) for changes and migration notes.
 
 ## Usage
 
@@ -232,7 +232,7 @@ let fit = shaped.bounds.check_width(80.0, 240.0)
 
 `ShapedText.bounds` contains advance/logical/ink bounds and glyphs in visual order. Each glyph's `text_start`/`text_end` is a half-open UTF-16 cluster range into the original string. A ligature spans several characters; bases and combining marks can share one range. `codepoint` is the first original code point of that cluster, not a reverse mapping of the substituted glyph. `runs` adds source/glyph ranges, script, BiDi level, direction, x and advance. `missing_codepoints` reports unsupported input characters, excluding default-ignorable formatting controls.
 
-The API shapes one paragraph. It uses the default variation instance unless `font_weight` or `axis_values` is supplied; selected axes are reported in `ShapedText.variations`. Weight must be finite and between 1 and 1000. A static face accepts only its own OS/2 weight: load the appropriate face instead of expecting synthetic bold. Unknown or non-finite axes raise `ShapingError`; valid axis values are clamped to the font's range. The pinned Swash 0.1.15 adapter compensates for its `avar` reader, so non-linear axis mapping affects both shaped advances and outlines.
+The API shapes one paragraph. It uses the default variation instance unless `font_weight` or `axis_values` is supplied; selected axes are reported in `ShapedText.variations`. Weight must be finite and between 1 and 1000. A static face accepts only its own OS/2 weight: load the appropriate face instead of expecting synthetic bold. Unknown or non-finite axes raise `ShapingError`; valid axis values are clamped to the font's range. The Swash adapter applies the font's `avar` mapping so shaped advances and outlines use the same non-linear axis coordinates.
 
 It also raises `ShapingError` for an invalid size/font or paragraph separators. Font fallback, CSS spacing, wrapping, shaped vertical layout and caret positions inside ligatures are outside this API. The browser can supply fallback glyphs for missing code points, so such results are diagnostic comparisons rather than parity guarantees. Variable compound-glyph outlines still fall back to their default outlines; use browser layout for fit inspection rather than treating every MoonBit ink rectangle as a browser paint bound. Consumers constructing `TTFont` records manually must initialize the new `sfnt_offset` field to zero for standalone sfnt data; parsed TTC faces retain their actual header offset.
 
@@ -336,7 +336,7 @@ The default fit font is the committed variable Roboto subset. `--font` selects a
 
 ### Headless browser measurements
 
-Requires Node.js 24+, pnpm and the latest stable MoonBit toolchain. Run `moon upgrade` to update the toolchain. This migration was verified with `moon 0.1.20261104` and `moonc v0.10.20+65efd5b93` (2026-11-05).
+Requires Node.js 24+, pnpm and the latest stable MoonBit toolchain. Run `moon upgrade` to update the toolchain. The browser bindings were verified with `moon 0.1.20261207` and `moonc v1.0.0-rc2+ca74ebe6d`.
 
 ```bash
 just setup-browser
